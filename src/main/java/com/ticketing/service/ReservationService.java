@@ -80,6 +80,7 @@ public class ReservationService {
         return ReservationResponse.from(reservation);
     }
 
+    @Transactional
     public ReservationResponse confirmReservation(UUID reservationId, UUID callerId) {
         Reservation reservation = findById(reservationId);
         assertOwnerOrAdmin(reservation, callerId);
@@ -96,6 +97,7 @@ public class ReservationService {
         return ReservationResponse.from(reservation);
     }
 
+    @Transactional
     public ReservationResponse cancelReservation(UUID reservationId, UUID callerId) {
         Reservation reservation = findById(reservationId);
         assertOwnerOrAdmin(reservation, callerId);
