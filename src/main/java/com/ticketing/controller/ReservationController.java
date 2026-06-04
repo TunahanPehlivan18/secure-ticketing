@@ -37,12 +37,8 @@ public class ReservationController {
     public ResponseEntity<ReservationResponse> createReservation(
             @PathVariable UUID eventId,
             @Valid @RequestBody ReservationRequest request,
-            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
+            @RequestHeader(value = "Idempotency-Key", required = true) String idempotencyKey,
             @AuthenticationPrincipal String callerId) throws Exception {
-
-        if (idempotencyKey == null || idempotencyKey.isBlank()) {
-            return ResponseEntity.badRequest().build();
-        }
 
         return reservationService.createReservation(
                 eventId, request, UUID.fromString(callerId), idempotencyKey);
